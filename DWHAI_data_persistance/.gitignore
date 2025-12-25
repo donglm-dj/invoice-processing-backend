@@ -1,0 +1,12 @@
+# Ignore Python cache
+__pycache__/
+*.pyc
+
+# Ignore venv
+.env
+
+# Ignore IDE files
+.vscode/
+.idea/
+.ruff_cache
+

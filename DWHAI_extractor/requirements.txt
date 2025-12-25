@@ -1,0 +1,9 @@
+pika
+python-dotenv
+testcontainers
+pytest
+pytest-mock
+google-generativeai
+PyYAML
+xmltodict
+pypdf

@@ -1,0 +1,33 @@
+{
+    "invoice_type": "Hóa đơn giá trị gia tăng",
+    "vendor_tax_code": "2901270911",
+    "vendor_name": "CONG TY CO PHAN CHUOI THUC PHAM TH",
+    "vendor_address": "SO 166, DUONG NGUYEN THAI HOC, PHUONG QUANG TRUNG, TP VINH, TINH NGHE AN",
+    "buyer_tax_code": "0104918404-045",
+    "buyer_name": "CHI NHANH QUANG BINH- CONG TY CP DICH VU THUONG MAI TONG HOP WINCOMMERCE",
+    "buyer_address": "TTTM DONG HOI, DUONG QUACH XUAN KY, P.DONG HAI, TP DONG HOI, TINH QUANG BINH, VIET NAM",
+    "invoice_number": "9991",
+    "template_code": "1",
+    "invoice_series": "1234TGH",
+    "issued_date": "2025-03-31",
+    "received_at": null,
+    "currency_code": "VND",
+    "total_amount_before_vat": 3813696,
+    "total_vat_amount": 305096,
+    "total_amount_after_vat": 4118792,
+    "vat_rate_summary": {"10%": 305096},
+    "products": [
+      {
+        "product_code": "452000209",
+        "product_name": "STTT IT DUONG TH TRUE MILK 180MLX48",
+        "unit_name": "HOP",
+        "quantity": 144,
+        "unit_price": 8373,
+        "amount_before_vat": 1205712,
+        "vat_rate": 8,
+        "vat_amount": 96456,
+        "amount_after_vat": 1302168,
+        "promotion_flag": false
+      }
+    ]
+  }

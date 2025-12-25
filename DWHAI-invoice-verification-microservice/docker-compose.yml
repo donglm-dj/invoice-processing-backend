@@ -1,0 +1,51 @@
+version: "3.8"
+
+services:
+  # Invoice Verification Service
+  invoice-verification:
+    build: .
+    container_name: invoice-verification-service
+    ports:
+      - "5000:5000"
+    environment:
+      - POSTGRES_HOST=postgres
+      - POSTGRES_PORT=5432
+      - POSTGRES_DB=invoice_db
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=postgres
+      - DATABASE_SCHEMA=public
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+      - SELENIUM_HEADLESS=True
+      - DEBUG=False
+      - LOG_LEVEL=INFO
+    depends_on:
+      - postgres
+    volumes:
+      - ./logs:/app/logs
+      - ./temp:/app/temp
+    restart: unless-stopped
+    networks:
+      - invoice-network
+
+  # PostgreSQL Database (optional - if not using external DB)
+  postgres:
+    image: postgres:15-alpine
+    container_name: invoice-postgres
+    environment:
+      - POSTGRES_DB=invoice_db
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=postgres
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    restart: unless-stopped
+    networks:
+      - invoice-network
+
+volumes:
+  postgres_data:
+
+networks:
+  invoice-network:
+    driver: bridge

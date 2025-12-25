@@ -1,0 +1,60 @@
+# config/scheduler/job_schedules.yaml
+# Configuration for scheduled jobs in ERP Integration system
+
+jobs:
+  # Inbound data extraction jobs
+  - job_info:
+      job_id: "ingestion_po_job"
+      job_name: "Purchase Order Ingestion"
+      job_type: "pipeline"
+      run_as_user: "service_ingest"
+      pipeline_name: "ingestion_purchase_order"
+    job_schedule:
+      type: "cron"
+      # expression: "*/2 * * * *" # Every 2 minutes
+      expression: "0 */6 * * *" # Every 6 hours
+      timezone: "UTC"
+    job_parameters:
+      start_date: "2025-09-26"
+      end_date: "2025-09-26"
+      batch_size: 1000
+      company_code: "1000"
+    enabled: true
+    description: "Extract Purchase Orders from SAP every 6 hours"
+
+  - job_info:
+      job_id: "ingestion_gr_job"
+      job_name: "Goods Receipt Ingestion"
+      job_type: "pipeline"
+      run_as_user: "service_ingest"
+      pipeline_name: "ingestion_goods_receipt"
+    job_schedule:
+      type: "cron"
+      # expression: "*/2 * * * *" # Every 2 minutes
+      expression: "0 */6 * * *" # Every 6 hours
+      timezone: "UTC"
+    job_parameters:
+      start_date: "2025-09-26"
+      end_date: "2025-09-26"
+      batch_size: 1000
+      company_code: "1000"
+    enabled: true
+    description: "Extract Goods Receipts from SAP every 6 hours"
+
+  # Transformation jobs
+  - job_info:
+      id: "transform_po_job"
+      name: "Purchase Order Transform"
+      type: "pipeline"
+      run_as_user: "service_transform"
+      pipeline_name: "transform_purchase_order"
+    job_schedule:
+      type: "cron"
+      # expression: "*/2 * * * *" # Every 2 minutes
+      expression: "15 */6 * * *" # Every 6 hours, 15 minutes after ingestion
+      timezone: "UTC"
+    job_parameters:
+      merge_strategy: "overwrite"
+      batch_size: 500
+    enabled: false
+    description: "Transform Purchase Orders from staging to main"

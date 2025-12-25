@@ -1,0 +1,40 @@
+po_validation:
+  data_quality:
+    required_fields:
+      - po_number
+      - vendor_code
+      - po_date
+      - total_amount
+      - currency
+      - company_code
+
+    field_types:
+      po_number: str
+      vendor_code: str
+      total_amount: float
+      currency: str
+
+    field_ranges:
+      total_amount:
+        min: 0
+        max: 10000000
+
+    patterns:
+      po_number: "^PO[0-9]{8}$"
+      currency: "^[A-Z]{3}$"
+      vendor_code: "^[0-9]{6}$"
+
+  business_rules:
+    - name: "vendor_exists"
+      description: "Check if vendor exists in master data"
+      query: "SELECT COUNT(*) FROM vendor_master WHERE vendor_code = ?"
+
+    - name: "duplicate_po_check"
+      description: "Check for duplicate PO numbers"
+      query: "SELECT COUNT(*) FROM purchase_orders WHERE po_number = ?"
+      max_count: 0
+
+    - name: "future_date_check"
+      description: "PO date should not be in future"
+      field: "po_date"
+      condition: "not_future"
